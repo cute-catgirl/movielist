@@ -1,21 +1,23 @@
 "use client"
 import { useState } from "react";
+import { Movie } from "@/app/types";
 
 // component to create the core form used for adding or editing a movie
 interface BaseMovieFormProps {
-    confirmLabel: string,
+    movie: Movie;
+    confirmLabel: string;
     onConfirm: (
         title: string,
         releaseYear: string,
         actors: string[],
-    ) => void,
-    onCancel: () => void,
+    ) => void;
+    onCancel: () => void;
 };
-export default function BaseMovieForm({confirmLabel, onConfirm, onCancel}: BaseMovieFormProps) {
+export default function BaseMovieForm({movie, confirmLabel, onConfirm, onCancel}: BaseMovieFormProps) {
     // create useStates
-    const [title, setTitle] = useState("");
-    const [releaseYear, setReleaseYear] = useState("");
-    const [actors, setActors] = useState([""]);
+    const [title, setTitle] = useState(movie.title);
+    const [releaseYear, setReleaseYear] = useState(movie.release_year);
+    const [actors, setActors] = useState(movie.actors);
 
     // input element changes handlers
     const handleTitleChange = (
@@ -52,10 +54,10 @@ export default function BaseMovieForm({confirmLabel, onConfirm, onCancel}: BaseM
     };
 
     // handles reseting all values in the form
-    const handleClear = () => {
-        setTitle("");
-        setReleaseYear("");
-        setActors([""]);
+    const handleReset = () => {
+        setTitle(movie.title);
+        setReleaseYear(movie.release_year);
+        setActors(movie.actors);
     };
     
     // confirm button handler
@@ -65,15 +67,16 @@ export default function BaseMovieForm({confirmLabel, onConfirm, onCancel}: BaseM
             return;
         };
         // pass the values to the given onConfirm function
-        onConfirm(title, releaseYear, actors);
+        onConfirm(title, releaseYear, actors
+);
         // reset the add card
-        handleClear();
+        handleReset();
     };
 
     // cancel button handler
     const handleCancel = () => {
         // reset the form
-        handleClear();
+        handleReset();
         // run the given onConfirm function
         onCancel();
     };
