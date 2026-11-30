@@ -1,15 +1,15 @@
-// import { updateMovie } from "../actions";
-// import BaseMovieForm from "./BaseMovieForm";
+import { updateMovie } from "@/app/actions";
+import BaseMovieForm from "@/app/components/BaseMovieForm";
 
-// // component for editing a movie
-// export function EditMovieForm() {
-//     return (
-//         <p>
-//             EDIT MOVIE
-//         </p>
-//         // <BaseMovieForm 
-//         //     confirmLabel="Update"
-//         //     onConfirm={}
-//         // />
-//     )
-// };
+// component for editing a movie
+export function EditMovieForm() {
+    return (
+        <p>
+            EDIT MOVIE
+        </p>
+        // <BaseMovieForm 
+        //     confirmLabel="Update"
+        //     onConfirm={}
+        // />
+    )
+};

@@ -1,4 +1,4 @@
-'use client'
+"use client"
 import { deleteAllMovies } from "../actions";
 
 export function DeleteAllMoviesButton() {

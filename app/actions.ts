@@ -1,5 +1,4 @@
-'use server'
-
+"use server"
 import { createClient } from "@/utils/supabase/server";
 import { revalidatePath } from "next/cache";
 
@@ -13,14 +12,14 @@ export async function addMovie(title: string, releaseYear: string, actors: strin
         title: title,
         release_year: releaseYear,
         actors: actors
-    })
+    });
     // If an error is returned, print it to the console
     if (error) console.error(error);
 
     // Revalidate the path so the UI immediately updates
     // Without this, the new movie wouldn't show up until the page is manually reloaded
-    revalidatePath('/'); // Set the path here to the page we want to revalidate
-}
+    revalidatePath("/"); // Set the path here to the page we want to revalidate
+};
 
 export async function deleteAllMovies() {
     // New supabase client
@@ -29,12 +28,12 @@ export async function deleteAllMovies() {
     const { error } = await supabase
     .from("movies")
     .delete()
-    .not('id', 'is', 'null')
+    .not("id", "is", "null");
     // If an error is returned, print it to the console
     if (error) console.error(error);
     // Revalidate the path so the UI immediately updates
-    revalidatePath('/');
-}
+    revalidatePath("/");
+};
 
 export async function deleteMovie(id: number) {
     // New supabase client
@@ -43,12 +42,12 @@ export async function deleteMovie(id: number) {
     const { error } = await supabase
     .from("movies")
     .delete()
-    .eq("id", id)
+    .eq("id", id);
     // If an error is returned, print it to the console
     if (error) console.error(error);
     // Revalidate the path so the UI immediately updates
     revalidatePath("/");
-}
+};
 
 // TODO: Add a function to edit a specific movie
 // (have not tested this function yet)
@@ -63,10 +62,10 @@ export async function updateMovie(id: number, title: string, releaseYear: string
         release_year: releaseYear,
         actors: actors
     })
-    .eq("id", id)
+    .eq("id", id);
     
     // If an error is returned, print it to the console
     if (error) console.error(error);
     // Revalidate the path so the UI immediately updates
     revalidatePath("/");
-}
+};

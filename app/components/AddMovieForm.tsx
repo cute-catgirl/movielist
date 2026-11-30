@@ -1,6 +1,6 @@
-"use client";
-import { addMovie } from "../actions";
-import BaseMovieForm from "./BaseMovieForm";
+"use client"
+import { addMovie } from "@/app/actions";
+import BaseMovieForm from "@/app/components/BaseMovieForm";
 
 // component for adding a movie
 export default function AddMovieForm() {

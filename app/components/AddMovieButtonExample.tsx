@@ -1,6 +1,6 @@
-'use client'
-import { addMovie } from "../actions";
-import { randomTitle, randomCast } from "../moviegen";
+"use client"
+import { addMovie } from "@/app/actions";
+import { randomTitle, randomCast } from "@/app/moviegen";
 
 export function AddMovieButtonExample() {
     function addMovieExample() {

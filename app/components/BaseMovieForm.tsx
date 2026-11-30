@@ -1,5 +1,5 @@
-"use client";
-import {useState} from "react";
+"use client"
+import { useState } from "react";
 
 // component to create the core form used for adding or editing a movie
 interface BaseMovieFormProps {
@@ -43,7 +43,7 @@ export default function BaseMovieForm({confirmLabel, onConfirm, onCancel}: BaseM
     // remove actor button handler
     const handleRemoveActor = (targetIndex: number) => {
         // goes through the list, filtering so the setActors is given actors without the actor at the given index
-        setActors(actors.filter((actor: string, index: number) => index != targetIndex))
+        setActors(actors.filter((actor: string, index: number) => index != targetIndex));
     };
 
     // add actor button handler
@@ -145,7 +145,7 @@ export default function BaseMovieForm({confirmLabel, onConfirm, onCancel}: BaseM
                     {confirmLabel}
                 </button>
                 <button
-                    onClick={handleClear}
+                    onClick={handleCancel}
                     className="border"
                 >
                     Cancel
