@@ -5,7 +5,6 @@ const nouns: string[] = [
     "Knight",
     "Lesbian",
     "Cat",
-    "Knight",
     "Hearthian",
     "Sock",
     "Rock",
