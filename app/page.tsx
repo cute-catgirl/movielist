@@ -3,7 +3,7 @@ import { Movie } from './types'
 import MovieCard from './components/MovieCard'
 import { AddMovieButtonExample } from './components/AddMovieButtonExample'
 import { DeleteAllMoviesButton } from './components/DeleteAllMoviesButton'
-import { AddMovieForm } from "./components/MovieForms"
+import AddMovieForm from "./components/AddMovieForm"
 
 export default async function Page() {
   // Supabase client
