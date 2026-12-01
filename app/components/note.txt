@@ -1,7 +1,0 @@
-PLAN:
-1. revert hidden attribute edit handling in movie card
-2. move add movie form to be inside movie list, outside of the movie card div
-3. move edit movie form to be inside movie list, inside the movie card div
-4. create an edit id state machine to decide what is being edited
-5. replace the movie card that has it's movie id match the edit id with the edit movie form
-6. make edit id of -1 represent adding a new movie
