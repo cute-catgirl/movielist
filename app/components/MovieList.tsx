@@ -20,17 +20,20 @@ export default function MovieList({ movies }: MovieListProps) {
     };
 
     return (
-        <div>
+        <div className="mx-auto w-1/2">
             {editId == -2 ? (
-                <AddMovieForm onFinish={handleStopEditing} />
+                <div className="my-2">
+                    <AddMovieForm onFinish={handleStopEditing} />
+                </div>
             ) : (
-                <button onClick={handleSetAdd} className="border">
+                <button  onClick={handleSetAdd} className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
+                hover:bg-blue-800">
                     Add Movie
                 </button>
             )}
             {/* <AddMovieForm /> */}
             <div className="flex gap-2 flex-col">
-                {movies.length == 0 && <p>No movies yet</p>}
+                {movies.length == 0 && <p className="text-slate-500">No movies yet</p>}
                 {movies?.map((movie: Movie) => {
                     if (movie.id === editId) {
                         return (

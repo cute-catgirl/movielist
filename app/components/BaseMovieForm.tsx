@@ -86,59 +86,62 @@ export default function BaseMovieForm({
     };
 
     return (
-        <div className="flex flex-col border p-2 bg-slate-50">
+        <div className="border border-slate-500 p-2 bg-slate-50 rounded-xl">
             {/* title input */}
-            <div>
-                <label>Movie Title</label>
+            <div className="flex w-full gap-2 my-2">
+                <label className="w-1/3 self-center">Movie Title</label>
                 <input
                     type="text"
                     value={title}
                     onChange={handleTitleChange}
-                    className="border"
+                    className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                 />
             </div>
             {/* release year input */}
-            <div>
-                <label>Release Year</label>
+            <div className="flex w-full gap-2 my-2">
+                <label className="w-1/3 self-center">Release Year</label>
                 <input
                     type="text"
                     value={releaseYear}
                     onChange={handleReleaseYearChange}
-                    className="border"
+                    className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                 />
             </div>
             {/* list of actors */}
-            <div>
+            <div className="mt-4">
                 <p>Actors:</p>
                 {actors.map((actor: string, index: number) => (
-                    <div key={index} className="flex flex-row">
-                        <label>{String(index)}</label>
+                    <div key={index} className="flex flex-row w-full gap-2 my-2">
+                        <label className="w-2 self-center text-xs text-slate-500">{String(index)}</label>
                         <input
                             type="text"
                             value={actor}
                             onChange={(event) =>
                                 handleActorsChange(event, index)
                             }
-                            className="border"
+                            className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                         />
                         <button
                             onClick={() => handleRemoveActor(index)}
-                            className="border"
+                            className="shrink-0 whitespace-nowrap bg-rose-600 hover:bg-rose-800 text-rose-50 rounded-xl px-2 py-1"
                         >
                             Remove Actor
                         </button>
                     </div>
                 ))}
-                <button onClick={handleAddActor} className="border">
-                    Add New Actor
-                </button>
+                <div className="flex justify-end">
+                    <button onClick={handleAddActor} className="bg-blue-600 hover:bg-blue-800 text-blue-50 rounded-xl px-2 py-1">
+                        Add New Actor
+                    </button>
+                </div>
             </div>
             {/* confirm and cancel buttons */}
-            <div>
-                <button onClick={handleConfirm} className="border">
+            <div className="flex w-full gap-2">
+                <button onClick={handleConfirm} className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
+                hover:bg-blue-800">
                     {confirmLabel}
                 </button>
-                <button onClick={handleCancel} className="border">
+                <button onClick={handleCancel} className="w-full border border-blue-600 hover:border-blue-800 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-xl p-2 my-2">
                     Cancel
                 </button>
             </div>
