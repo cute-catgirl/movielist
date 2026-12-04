@@ -25,20 +25,34 @@ export default function MovieCard({ movie, onEdit }: MovieCardProps) {
                 <p className="text-slate-500">{movie.release_year}</p>
             </div>
             <div className="flex items-baseline gap-2">
-                <h2 className="text-lg font-bold">Actors</h2>
-                <ul className="pl-4 list-disc flex items-baseline gap-6 text-slate-500">
-                    {movie.actors.sort().map((actor: string, index: number) => (
-                        <li key={index}>{actor}</li>
-                    ))}
-                </ul>
+                {movie.actors.length > 0 ? (
+                    <>
+                        <h2 className="text-lg font-bold">Actors</h2>
+                        <ul className="pl-4 list-disc flex items-baseline gap-6 text-slate-500">
+                            {movie.actors
+                                .sort()
+                                .map((actor: string, index: number) => (
+                                    <li key={index}>{actor}</li>
+                                ))}
+                        </ul>
+                    </>
+                ) : (
+                    <p className="text-lg font-bold">No actors</p>
+                )}
             </div>
             <div className="flex w-full gap-2">
-                <button onClick={handleEdit} className="flex-1 bg-yellow-500 text-orange-50 p-2 my-2 rounded-xl
-                hover:bg-yellow-600">
+                <button
+                    onClick={handleEdit}
+                    className="flex-1 bg-yellow-500 text-orange-50 p-2 my-2 rounded-xl
+                hover:bg-yellow-600"
+                >
                     Edit
                 </button>
-                <button onClick={handleDelete} className="flex-1 bg-rose-600 text-rose-50 p-2 my-2 rounded-xl
-                hover:bg-rose-800">
+                <button
+                    onClick={handleDelete}
+                    className="flex-1 bg-rose-600 text-rose-50 p-2 my-2 rounded-xl
+                hover:bg-rose-800"
+                >
                     Delete
                 </button>
             </div>

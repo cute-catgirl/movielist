@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Movie } from "@/app/types";
+import { randomActor, randomTitle, randomYear } from "../lib/moviegen";
 
 // component to create the core form used for adding or editing a movie
 interface BaseMovieFormProps {
@@ -19,6 +20,10 @@ export default function BaseMovieForm({
     const [title, setTitle] = useState(movie.title);
     const [releaseYear, setReleaseYear] = useState(movie.release_year);
     const [actors, setActors] = useState(movie.actors);
+    const [errorMessages, setErrorMessages] = useState<string[]>([]);
+    const [titlePlaceholder] = useState(randomTitle());
+    const [yearPlaceholder] = useState(randomYear());
+    const [actorPlaceholders, setActorPlaceholders] = useState([randomActor()]);
 
     // input element changes handlers
     const handleTitleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,6 +50,11 @@ export default function BaseMovieForm({
 
     // remove actor button handler
     const handleRemoveActor = (targetIndex: number) => {
+        setActorPlaceholders(
+            actorPlaceholders.filter(
+                (placeholder: string, index: number) => index != targetIndex,
+            ),
+        );
         // goes through the list, filtering so the setActors is given actors without the actor at the given index
         setActors(
             actors.filter(
@@ -55,6 +65,7 @@ export default function BaseMovieForm({
 
     // add actor button handler
     const handleAddActor = () => {
+        setActorPlaceholders([...actorPlaceholders, randomActor()]);
         setActors([...actors, ""]);
     };
 
@@ -67,14 +78,24 @@ export default function BaseMovieForm({
 
     // confirm button handler
     const handleConfirm = () => {
-        // does nothing if any of the fields are empty
-        if (title === "" || releaseYear === "" || actors.length === 0) {
-            return;
+        const errorMessages: string[] = [];
+        // does nothing if title or releaseYear are empty
+        if (title == "") {
+            errorMessages.push("Title cannot be empty!");
         }
-        // pass the values to the given onConfirm function
-        onConfirm(title, releaseYear, actors);
-        // reset the add card
-        handleReset();
+        if (releaseYear == "") {
+            errorMessages.push("Release year cannot be empty!");
+        } else if (!releaseYear.match(/\d{4}/)) {
+            errorMessages.push("Release year must be a valid year!");
+        }
+        if (errorMessages.length == 0) {
+            // pass the values to the given onConfirm function
+            onConfirm(title, releaseYear, actors);
+            // reset the add card
+            handleReset();
+        } else {
+            setErrorMessages(errorMessages);
+        }
     };
 
     // cancel button handler
@@ -94,6 +115,7 @@ export default function BaseMovieForm({
                     type="text"
                     value={title}
                     onChange={handleTitleChange}
+                    placeholder={titlePlaceholder}
                     className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                 />
             </div>
@@ -104,21 +126,36 @@ export default function BaseMovieForm({
                     type="text"
                     value={releaseYear}
                     onChange={handleReleaseYearChange}
+                    placeholder={yearPlaceholder}
                     className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                 />
             </div>
             {/* list of actors */}
             <div className="mt-4">
-                <p>Actors:</p>
+                <div className="flex justify-between">
+                    <p>Actors:</p>
+                    <button
+                        onClick={handleAddActor}
+                        className="bg-blue-600 hover:bg-blue-800 text-blue-50 rounded-xl px-2 py-1"
+                    >
+                        Add New Actor
+                    </button>
+                </div>
                 {actors.map((actor: string, index: number) => (
-                    <div key={index} className="flex flex-row w-full gap-2 my-2">
-                        <label className="w-2 self-center text-xs text-slate-500">{String(index)}</label>
+                    <div
+                        key={index}
+                        className="flex flex-row w-full gap-2 my-2"
+                    >
+                        <label className="w-2 self-center text-xs text-slate-500">
+                            {String(index)}
+                        </label>
                         <input
                             type="text"
                             value={actor}
                             onChange={(event) =>
                                 handleActorsChange(event, index)
                             }
+                            placeholder={actorPlaceholders[index]}
                             className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
                         />
                         <button
@@ -129,22 +166,30 @@ export default function BaseMovieForm({
                         </button>
                     </div>
                 ))}
-                <div className="flex justify-end">
-                    <button onClick={handleAddActor} className="bg-blue-600 hover:bg-blue-800 text-blue-50 rounded-xl px-2 py-1">
-                        Add New Actor
-                    </button>
-                </div>
             </div>
             {/* confirm and cancel buttons */}
             <div className="flex w-full gap-2">
-                <button onClick={handleConfirm} className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
-                hover:bg-blue-800">
+                <button
+                    onClick={handleConfirm}
+                    className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
+                hover:bg-blue-800"
+                >
                     {confirmLabel}
                 </button>
-                <button onClick={handleCancel} className="w-full border border-blue-600 hover:border-blue-800 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-xl p-2 my-2">
+                <button
+                    onClick={handleCancel}
+                    className="w-full border border-blue-600 hover:border-blue-800 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-xl p-2 my-2"
+                >
                     Cancel
                 </button>
             </div>
+            {/* error messages */}
+            {errorMessages &&
+                errorMessages.map((message, i) => (
+                    <p className="text-red-600" key={"error-" + i}>
+                        {message}
+                    </p>
+                ))}
         </div>
     );
 }
