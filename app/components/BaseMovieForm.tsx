@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Movie } from "@/app/types";
 import { randomActor, randomTitle, randomYear } from "../lib/moviegen";
+import { Plus, Save, SquarePen } from "lucide-react";
 
 // component to create the core form used for adding or editing a movie
 interface BaseMovieFormProps {
@@ -88,9 +89,14 @@ export default function BaseMovieForm({
         } else if (!releaseYear.match(/\d{4}/)) {
             errorMessages.push("Release year must be a valid year!");
         }
+
         if (errorMessages.length == 0) {
             // pass the values to the given onConfirm function
-            onConfirm(title, releaseYear, actors);
+            onConfirm(
+                title,
+                releaseYear,
+                actors.filter((actor) => actor != ""),
+            );
             // reset the add card
             handleReset();
         } else {
@@ -116,7 +122,7 @@ export default function BaseMovieForm({
                     value={title}
                     onChange={handleTitleChange}
                     placeholder={titlePlaceholder}
-                    className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
+                    className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1 transition-all"
                 />
             </div>
             {/* release year input */}
@@ -127,7 +133,7 @@ export default function BaseMovieForm({
                     value={releaseYear}
                     onChange={handleReleaseYearChange}
                     placeholder={yearPlaceholder}
-                    className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
+                    className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1 transition-all"
                 />
             </div>
             {/* list of actors */}
@@ -136,7 +142,7 @@ export default function BaseMovieForm({
                     <p>Actors:</p>
                     <button
                         onClick={handleAddActor}
-                        className="bg-blue-600 hover:bg-blue-800 text-blue-50 rounded-xl px-2 py-1"
+                        className="bg-blue-600 hover:bg-blue-800 text-blue-50 font-medium rounded-xl px-2 py-1 transition-all"
                     >
                         Add New Actor
                     </button>
@@ -147,7 +153,7 @@ export default function BaseMovieForm({
                         className="flex flex-row w-full gap-2 my-2"
                     >
                         <label className="w-2 self-center text-xs text-slate-500">
-                            {String(index)}
+                            {String(index + 1)}
                         </label>
                         <input
                             type="text"
@@ -156,11 +162,11 @@ export default function BaseMovieForm({
                                 handleActorsChange(event, index)
                             }
                             placeholder={actorPlaceholders[index]}
-                            className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1"
+                            className="w-full border border-slate-400 bg-slate-100 hover:bg-slate-50 rounded-xl px-2 py-1 transition-all"
                         />
                         <button
                             onClick={() => handleRemoveActor(index)}
-                            className="shrink-0 whitespace-nowrap bg-rose-600 hover:bg-rose-800 text-rose-50 rounded-xl px-2 py-1"
+                            className="shrink-0 whitespace-nowrap bg-rose-600 hover:bg-rose-800 text-rose-50 font-medium rounded-xl px-2 py-1 transition-all"
                         >
                             Remove Actor
                         </button>
@@ -172,13 +178,14 @@ export default function BaseMovieForm({
                 <button
                     onClick={handleConfirm}
                     className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
-                hover:bg-blue-800"
+                hover:bg-blue-800 font-medium transition-all flex justify-center items-center gap-2"
                 >
+                    {confirmLabel == "Add Movie" && <Plus />}
                     {confirmLabel}
                 </button>
                 <button
                     onClick={handleCancel}
-                    className="w-full border border-blue-600 hover:border-blue-800 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-xl p-2 my-2"
+                    className="w-full border border-blue-600 hover:border-blue-800 text-blue-600 hover:text-blue-800 hover:bg-blue-100 rounded-xl p-2 my-2 font-medium transition-all"
                 >
                     Cancel
                 </button>

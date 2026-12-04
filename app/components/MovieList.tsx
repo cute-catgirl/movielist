@@ -4,6 +4,7 @@ import { Movie } from "@/app/types";
 import MovieCard from "@/app/components/MovieCard";
 import AddMovieForm from "@/app/components/AddMovieForm";
 import EditMovieForm from "@/app/components/EditMovieForm";
+import { Plus } from "lucide-react";
 
 interface MovieListProps {
     movies: Movie[];
@@ -26,14 +27,21 @@ export default function MovieList({ movies }: MovieListProps) {
                     <AddMovieForm onFinish={handleStopEditing} />
                 </div>
             ) : (
-                <button  onClick={handleSetAdd} className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
-                hover:bg-blue-800">
+                <button
+                    onClick={handleSetAdd}
+                    className="w-full bg-blue-600 text-blue-50 p-2 my-2 rounded-xl
+                hover:bg-blue-800 transition-all font-medium flex justify-center gap-2"
+                >
+                    <Plus />
                     Add Movie
                 </button>
             )}
-            {/* <AddMovieForm /> */}
             <div className="flex gap-2 flex-col">
-                {movies.length == 0 && <p className="text-slate-500">No movies yet</p>}
+                {movies.length == 0 && (
+                    <div className="flex justify-center items-center">
+                        <p className="text-slate-500 text-xl">No movies yet</p>
+                    </div>
+                )}
                 {movies?.map((movie: Movie) => {
                     if (movie.id === editId) {
                         return (
