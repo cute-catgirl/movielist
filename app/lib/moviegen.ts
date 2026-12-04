@@ -18,7 +18,10 @@ const nouns: string[] = [
     "Emoji",
     "Catgirl",
     "Gamer",
-    "Programmer"
+    "Programmer",
+    "Tardigrade",
+    "Waffle",
+    "Pancake"
 ]
 
 const adjectives: string[] = [
@@ -36,6 +39,7 @@ const adjectives: string[] = [
     "Invisible",
     "Transgender",
     "Epic",
+    "Invisible"
 ]
 
 const verbs: string[] = [
@@ -51,14 +55,50 @@ const verbs: string[] = [
     "Defenestrate"
 ]
 
-const actors: string[] = [
-    "Hatsune Miku",
-    "Kasane Teto",
-    "Mae Moon",
-    "Kenzie Monaghan",
-    "Phoebe Atuchina",
-    "Ada Lovelace",
-    "Linus Torvalds",
+const firstNames: string[] = [
+    "Mae",
+    "Kenzie",
+    "Phoebe",
+    "Ada",
+    "Ben",
+    "Connor",
+    "Linus",
+    "Mohammed",
+    "John",
+    "Lena",
+    "Kate",
+    "Bea",
+    "Gregg",
+    "Angus",
+    "Solanum",
+    "Miku",
+    "Teto",
+    "N",
+    "Madeline",
+    "Chell",
+    "Gabe",
+    "Toby"
+]
+
+const lastNames: string[] = [
+    "the invisible cat",
+    "",
+    "Moon",
+    "Monaghan",
+    "Atuchina",
+    "Lovelace",
+    "Torvalds",
+    "Al-Haifi",
+    "Raine",
+    "La'sname",
+    "Hatsune",
+    "Kasane",
+    "Newell",
+    "Baker",
+    "Bosco",
+    "Wick",
+    "Fox",
+    "Blow",
 ]
 
 const templates: string[] = [
@@ -91,7 +131,10 @@ export function randomTitle(): string {
 }
 
 export function randomActor(): string {
-    return pickRandom(actors);
+    if (getRandomInt(0,10) == 9) {
+        return `${pickRandom(firstNames)} ${pickRandom(lastNames.slice(2))}-${pickRandom(lastNames.slice(2))}`;
+    }
+    return `${pickRandom(firstNames)} ${pickRandom(lastNames)}`;
 }
 
 export function randomYear(): string {
