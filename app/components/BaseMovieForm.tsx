@@ -1,8 +1,13 @@
+// BaseMovieForm.tsx
+// November 29 2026
+// The base form used for adding and editing movies. Takes in an existing movie to populate its inputs
+// as well as a label for the confirm button. onConfirm is run when the user presses confirm, and onCancel
+// is run when the user presses cancel. Gets randomly generated placeholder values from moviegen.ts
 "use client";
 import { useState } from "react";
 import { Movie } from "@/app/types";
 import { randomActor, randomTitle, randomYear } from "../lib/moviegen";
-import { Plus, Save, SquarePen } from "lucide-react";
+import { Plus } from "lucide-react";
 
 // component to create the core form used for adding or editing a movie
 interface BaseMovieFormProps {

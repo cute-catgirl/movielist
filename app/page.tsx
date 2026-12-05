@@ -1,3 +1,7 @@
+// page.tsx
+// November 26 2026
+// The main page of our app! Fetches all of the movies from the database, and displays them
+// in a movieList, alongside a header and footer.
 import { createClient } from "@/utils/supabase/server";
 import MovieList from "@/app/components/MovieList";
 import { Movie } from "@/app/types";

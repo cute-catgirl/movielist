@@ -1,3 +1,8 @@
+// MovieList.tsx
+// November 29 2026
+// Displays movies as a list of cards, and includes AddMovieForm and EditMovieForm to
+// add and update movies. editId is used to track what is currently being edited, with -1 being
+// no movie and -2 being adding a new one.
 "use client";
 import { useState } from "react";
 import { Movie } from "@/app/types";

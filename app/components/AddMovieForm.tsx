@@ -1,3 +1,7 @@
+// AddMovieForm.tsx
+// November 29 2026
+// A form to create a new movie. Uses BaseMovieForm with an 'Add Movie' label.
+// Runs onAdd on confirm, adding the movie to the database.
 "use client";
 import { addMovie } from "@/app/actions";
 import BaseMovieForm from "@/app/components/BaseMovieForm";

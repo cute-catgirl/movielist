@@ -1,3 +1,6 @@
+// layout.tsx
+// November 26 2026
+// The layout page for our app. Sets up the font and metadata.
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";

@@ -1,3 +1,7 @@
+// MovieCard.tsx
+// November 26, 2026
+// A single card used in the list of movies. Takes in a movie and displays its title, release year, and actors.
+// Also lets the user edit and delete the movie, via onEdit and handleDelete respectively.
 "use client";
 // import { useState } from "react";
 import { Movie } from "@/app/types";

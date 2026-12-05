@@ -1,3 +1,7 @@
+// actions.ts
+// November 26, 2026
+// Server actions for interacting with the database - adding, deleting, and updating movies
+
 "use server"
 import { createClient } from "@/utils/supabase/server";
 import { revalidatePath } from "next/cache";

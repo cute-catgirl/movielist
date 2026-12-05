@@ -1,6 +1,10 @@
-// I spent time on this I could've spent doing actual work!
-// (it was totally worth it :3)
+// moviegen.ts
+// December 4, 2026
+// Utility functions for generating random movie titles, actors, and years, used as placeholders
+// Contains lists of words that are combined together to make titles and actors
+// Years are simply random numbers between 1900 and 2100
 
+// WORDS
 const nouns: string[] = [
     "Knight",
     "Lesbian",
@@ -21,7 +25,8 @@ const nouns: string[] = [
     "Programmer",
     "Tardigrade",
     "Waffle",
-    "Pancake"
+    "Pancake",
+    "Shark"
 ]
 
 const adjectives: string[] = [
@@ -112,6 +117,7 @@ const templates: string[] = [
     "{adjective} {noun}",
 ]
 
+// Helper functions
 function pickRandom<Type>(array: Type[]) {
     return array[Math.floor(Math.random() * array.length)];
 }
@@ -123,6 +129,7 @@ function getRandomInt(min: number, max: number) {
   return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
 }
 
+// Random movie title
 export function randomTitle(): string {
     return pickRandom(templates)
     .replaceAll("{noun}", () => pickRandom(nouns))
@@ -130,6 +137,7 @@ export function randomTitle(): string {
     .replaceAll("{verb}", () => pickRandom(verbs))
 }
 
+// Random actor
 export function randomActor(): string {
     if (getRandomInt(0,10) == 9) {
         return `${pickRandom(firstNames)} ${pickRandom(lastNames.slice(2))}-${pickRandom(lastNames.slice(2))}`;
@@ -137,6 +145,7 @@ export function randomActor(): string {
     return `${pickRandom(firstNames)} ${pickRandom(lastNames)}`;
 }
 
+// Random year
 export function randomYear(): string {
     return getRandomInt(1900,2100).toString();
 }
